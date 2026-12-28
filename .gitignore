@@ -1,0 +1,22 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.deepeval/
+
+# Java UI tests
+ui-tests/target/
+
+# Generated reports
+reports/
+
+# Editor and OS
+.idea/
+.vscode/
+.DS_Store
