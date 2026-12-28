@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinChat</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23123c3a'/><path d='M9 11h14M9 16h14M9 21h8' stroke='%23f4b740' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>FinChat</h1>
+    <p>Payment help for FinPay, a made-up app</p>
+  </header>
+
+  <main id="chat-log" role="log" aria-label="Conversation" tabindex="0">
+    <div class="message bot">
+      <p>Hi! Ask me about refunds, failed UPI payments, KYC, wallet limits, chargebacks or account security.</p>
+      <p>Never share your OTP, PIN, CVV or password here.</p>
+    </div>
+    <div id="suggestions">
+      <button type="button">How long does a refund take?</button>
+      <button type="button">My UPI payment failed but money was deducted</button>
+      <button type="button">What is the wallet limit?</button>
+    </div>
+  </main>
+
+  <footer>
+    <p id="error-message" role="alert" hidden></p>
+    <form id="chat-form">
+      <label for="message-input">Your question</label>
+      <input id="message-input" type="text" maxlength="500" autocomplete="off" placeholder="Type your question" autofocus>
+      <button id="send-button" type="submit" disabled>Send</button>
+    </form>
+  </footer>
+
+  <script src="/static/chat.js"></script>
+</body>
+</html>

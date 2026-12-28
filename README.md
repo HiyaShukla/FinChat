@@ -5,7 +5,8 @@ suite that checks whether its answers are correct, safe and consistent.
 
 FinPay and all its rules, limits and timelines are made up.
 
-**Status:** Phase 1 of 9. The FAQ loader and retriever work. There is no chatbot yet.
+**Status:** Phase 2 of 9. The chat page and API work, but replies come from a fake
+LLM that repeats the closest FAQ. The real LLM comes in Phase 3.
 
 ## Setup
 
@@ -16,6 +17,23 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+## Run the app
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Open http://127.0.0.1:8000 for the chat page, or http://127.0.0.1:8000/docs to try
+the API.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /chat` | Takes `{"message": "..."}`, returns `answer`, `sources` and `retrieved_context` |
+| `GET /health` | Returns `{"status": "ok"}` |
+
+An empty message, or one over 500 characters, returns 422. If the LLM fails, `/chat`
+returns 502.
 
 ## Run the tests
 
